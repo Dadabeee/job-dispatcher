@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "job-dispatcher"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110,<1",
+  "uvicorn[standard]>=0.27,<1",
+  "sqlalchemy>=2.0,<3",
+  "psycopg[binary]>=3.1,<4",
+  "alembic>=1.13,<2",
+  "pydantic>=2.6,<3",
+  "prometheus-client>=0.20,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<10",
+  "httpx>=0.27,<1",
+  "ruff>=0.3,<1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["alembic/"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
